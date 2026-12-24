@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarungAgent — Pesanan UMKM yang Rapi, Manusia Tetap Memutuskan</title>
+<meta name="description" content="Open agentic website for Indonesian micro food stalls: BYOK assistant plus deterministic no-key demo. Messy WhatsApp-style orders become a checked cart, quote, ambiguity audit, and human-approved draft.">
+<style>
+  :root{--ink:#241a14;--muted:#6f5d52;--bg:#fff8f0;--card:#ffffff;--accent:#b34724;--accent2:#176b4d;--line:#ecdcc9;--warn:#8a5a00;--warnbg:#fff3d6;--okbg:#e7f5ee}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#7a2d12,#b34724 55%,#d97b36);color:#fff;padding:2.2rem 1.2rem 1.8rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.2rem}
+  header .wrap{padding:0}
+  h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,3rem);line-height:1.1}
+  .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.15rem .7rem;font-size:.85rem}
+  .hero p{max-width:46rem;font-size:1.05rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .badges span{background:#fff;color:#7a2d12;border-radius:999px;padding:.25rem .75rem;font-size:.85rem;font-weight:600}
+  main{padding:1.4rem 0 3rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(122,45,18,.06)}
+  h2{margin:.1rem 0 .7rem;font-size:1.25rem}
+  h3{margin:1rem 0 .4rem;font-size:1rem}
+  .muted{color:var(--muted);font-size:.92rem}
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+  .item{border:1px solid var(--line);border-radius:12px;padding:.7rem}
+  .item b{display:block}
+  .price{color:var(--accent);font-weight:700}
+  .stock{font-size:.82rem;color:var(--muted)}
+  .stock.out{color:#b3261e;font-weight:700}
+  .qty{display:flex;align-items:center;gap:.45rem;margin-top:.45rem}
+  button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:.5rem .95rem;cursor:pointer;font-weight:600}
+  button.secondary{background:#fff;color:var(--accent)}
+  button.small{padding:.15rem .6rem;border-radius:8px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  textarea,input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:.6rem;background:#fffdf9}
+  .presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+  .presets button{background:#fff;color:var(--accent);font-weight:500;font-size:.88rem}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  td,th{padding:.35rem .2rem;border-bottom:1px solid var(--line);text-align:left}
+  td.r,th.r{text-align:right}
+  .total{font-size:1.15rem;font-weight:800}
+  .warn{background:var(--warnbg);border:1px solid #ecd28a;border-radius:12px;padding:.7rem .9rem}
+  .ok{background:var(--okbg);border:1px solid #bfe3d2;border-radius:12px;padding:.7rem .9rem}
+  pre{background:#241a14;color:#ffe9d6;border-radius:12px;padding:.9rem;white-space:pre-wrap;word-break:break-word;font-size:.88rem}
+  .trace{list-style:none;margin:0;padding:0}
+  .trace li{border-left:3px solid var(--accent2);padding:.35rem 0 .35rem .8rem;margin:.45rem 0}
+  .trace b{color:var(--accent2)}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+  .full{grid-column:1/-1}
+  footer{color:var(--muted);font-size:.9rem;padding:0 0 2.5rem}
+  code{background:#f6e8d8;border-radius:6px;padding:.05rem .35rem}
+  .en{border-top:4px solid var(--accent2)}
+</style>
+<link rel="stylesheet" href="./assistant.css">
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <span class="tag">Open Agentic Web · asisten BYOK + demo deterministic tanpa key</span>
+    <h1>WarungAgent</h1>
+    <p>Pesanan WhatsApp yang berantakan diubah agent menjadi keranjang tercek, hitungan harga yang jelas, daftar ambiguitas, dan draf ringkasan siap kirim. <b>Manusia tetap yang menyetujui</b> — agent tidak mengirim pesan, tidak menerima pembayaran, dan tidak mengubah stok asli.</p>
+    <div class="badges">
+      <span>Asisten BYOK: kunci milik pengunjung</span>
+      <span>Demo deterministic tanpa key</span>
+      <span>Harga/stok/total dari site actions</span>
+      <span>Manifest + network JSON publik</span>
+    </div>
+    <p class="muted" style="color:#ffe9d6">Asisten model memakai kunci pengunjung sendiri. Panel deterministic di bawah tetap bisa dicoba tanpa key dan tanpa mengirim data ke provider model.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="assistant" class="assistant card" aria-labelledby="assistant-heading" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:1rem">
+    <h2 id="assistant-heading">Tanya asisten WarungAgent</h2>
+    <p>Asisten dapat membaca katalog demo, merapikan pesanan Bahasa Indonesia, mengaudit ambiguitas, menghitung quote dari site actions, dan membuat draf WhatsApp. Mengubah keranjang draf selalu meminta konfirmasi Anda di browser.</p>
+    <p class="muted">Pesan Anda dan data halaman yang dibaca asisten dikirim ke provider LLM yang Anda pilih di pengaturan di bawah, memakai kunci Anda sendiri. WarungAgent tidak menyuplai token dan tidak menerima kunci Anda di server. Jangan masukkan kata sandi, data pembayaran, alamat rumah persis, atau nomor telepon. Demo deterministic tanpa key tersedia di panel berikutnya.</p>
+    <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tetap tampil, asisten gagal dimuat. Panel deterministic dan katalog tetap bisa dipakai.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card" aria-labelledby="menuTitle">
+      <h2 id="menuTitle">1 · Katalog warung</h2>
+      <p class="muted">Harga dan stok demo. Item habis ditolak agent, jumlah dibatasi stok. Ongkir antar Rp5.000, gratis untuk subtotal ≥ Rp100.000.</p>
+      <div class="menu" id="menu"></div>
+      <h3>Keranjang draf</h3>
+      <div id="cartBox"><p class="muted">Keranjang kosong. Tambah dari katalog atau tulis pesanan di panel agent.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="agentTitle">
+      <h2 id="agentTitle">2 · Demo deterministic tanpa key — tulis pesanan seperti chat</h2>
+      <div class="presets">
+        <button type="button" data-preset="Saya mau 2 nasi ayam geprek dan 2 es teh, diambil jam 12.30, nama saya Budi">Contoh rapi</button>
+        <button type="button" data-preset="Pesan tiga rendang, satu mie goreng tanpa sambal, diantar ya, nama Sari">Tanpa sambal + antar</button>
+        <button type="button" data-preset="Order 1 pisang goreng, 2 kerupuk dan 1 pizza, nama Dina">Ada yang habis + tak dikenal</button>
+      </div>
+      <label for="orderText"><b>Pesanan pelanggan</b></label>
+      <textarea id="orderText" rows="4">Saya mau 2 nasi ayam geprek dan 2 es teh, diambil jam 12.30, nama saya Budi</textarea>
+      <div class="row" style="margin-top:.7rem">
+        <button type="button" id="runBtn">Jalankan audit deterministic</button>
+        <button type="button" class="secondary" id="applyBtn" disabled>Terapkan ke keranjang (persetujuan manusia)</button>
+      </div>
+      <p class="muted">Panel ini rule-based dan lokal: tidak memakai model, tidak butuh key, dan tidak mengirim pesanan ke provider. Ia hanya menyusun draf. Tombol terapkan adalah klik manusia; itu pun hanya mengubah keranjang draf di halaman ini.</p>
+      <div id="auditBox"></div>
+      <h3>Jejak audit deterministic (5 tahap)</h3>
+      <ol class="trace" id="trace"><li class="muted">Belum dijalankan.</li></ol>
+    </section>
+
+    <section class="card" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle">3 · Draf ringkasan WhatsApp-ready</h2>
+      <p class="muted">Siap disalin manusia ke WhatsApp. Halaman ini <b>tidak mengirim apa pun</b>.</p>
+      <pre id="summary">Jalankan agent dulu untuk membuat draf.</pre>
+      <div class="row">
+        <button type="button" class="secondary" id="copyBtn">Salin draf</button>
+        <span class="muted" id="copyStatus" role="status"></span>
+      </div>
+      <h3>Batas persetujuan manusia</h3>
+      <ul id="boundaries">
+        <li>Agent membaca katalog lokal dan menyusun draf.</li>
+        <li>Agent tidak mengirim WhatsApp, tidak menerima pembayaran, tidak mengubah stok asli.</li>
+        <li>Pemilik warung wajib konfirmasi harga, stok, dan waktu sebelum makanan dibuat.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="externalTitle">
+      <h2 id="externalTitle">4 · Simulator lokal panggilan agent eksternal</h2>
+      <p class="muted">Simulator lokal ini menunjukkan bentuk request/response network <code>warung_agent</code>; ini bukan panggilan peer nyata. Situs agent lain yang menjalankan network ini mendapat aksi read publik lewat bridge: katalog, parser deterministic, dan draf ringkasan. Aksi ubah keranjang tidak dibagikan dan hanya ada di halaman WarungAgent sesudah konfirmasi manusia. Hasilnya selalu draf: <code>sent:false</code>, <code>final:false</code>.</p>
+      <pre id="externalPayload">{"request":"Pesan 2 nasi rendang dan 1 es jeruk, diantar, nama Rina jam 18.00"}</pre>
+      <button type="button" id="externalBtn">Simulasikan panggilan eksternal</button>
+      <pre id="externalResult">Belum dipanggil.</pre>
+
+      <p class="muted"><b>BYOK yang sebenarnya</b> ada di panel asisten resmi di atas: router default Otari, model template <code>alibaba/qwen3.8-flash</code>, kunci hanya milik pengunjung. Harga, stok, dan total tetap berasal dari deterministic site actions, bukan model.</p>
+    </section>
+
+    <section class="card full en" lang="en" aria-labelledby="judgeTitle">
+      <h2 id="judgeTitle">For judges — English summary</h2>
+      <p><b>Problem.</b> Millions of Indonesian micro food stalls take orders as messy WhatsApp chats. Owners retype items, misread quantities, quote wrong prices, and discover sold-out items too late.</p>
+      <p><b>What WarungAgent does.</b> This static agentic website publishes <code>agent-manifest.json</code>, <code>warung_agent.hocon</code>, and the generated <code>warung_agent.network.json</code> for one front agent with four grounded <code>website_*</code> tools. The official reference browser runtime in <code>runtime/</code> runs the network with the visitor's own BYOK key (default router: hosted Otari; template model <code>alibaba/qwen3.8-flash</code>). Deterministic site actions read the catalog, parse Indonesian orders through a five-stage audit, calculate rupiah quotes, and draft summaries. Other agent sites can run the network with the public read actions shared through the bridge; the cart write stays on this page.</p>
+      <p><b>Trust boundary.</b> The agent never sends a message, takes payment, reserves stock, or places a final order. Sold-out items are refused, parser quantities are capped at demo stock, unknown phrases are flagged instead of guessed, and applying agent-proposed cart quantities opens a human confirmation dialog showing the resulting cart and total. Catalog price, stock, and totals come only from deterministic site actions; the model may rephrase but cannot override them. A separate deterministic panel needs no key, so the core audit can be judged even without a model account. In the BYOK chat, visitor messages and page data the assistant reads go to the LLM provider the visitor chooses.</p>
+      <p><b>Honest status.</b> This build is prepared for the Open Agentic Web Challenge and is not yet published or submitted. Local conformance results and remaining hosted checks are recorded in <code>TEST_LOG.md</code> and <code>SPEC_ADAPTER.md</code>; no eligibility or submission claim is made here.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>File publik untuk agent lain: <code>agent-manifest.json</code> · <code>warung_agent.network.json</code> · <code>links.json</code> · <code>agent-mcp.json</code> · <code>bridge/action-bridge.html</code> · <code>runtime/</code>. Asisten BYOK butuh folder ini di-serve lewat HTTP/HTTPS; membuka file langsung hanya cocok untuk melihat panel deterministic bila browser mengizinkan module lokal.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+<script type="module" src="./site.js"></script>
+</body>
+</html>

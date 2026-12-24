@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_warung_state",
+      "parse_order_text",
+      "draft_whatsapp_summary",
+      "set_cart_quantities"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "warung_front_agent",
+    "network": "warung_agent",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "WarungAgent Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "warung_agent",
+          "warung_front_agent"
+        ],
+        "front_man": "warung_front_agent",
+        "network": "warung_agent",
+        "url": "warung_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Rapikan pesanan warung Bahasa Indonesia menjadi keranjang tercek, quote rupiah, audit ambiguitas, dan draf WhatsApp yang wajib disetujui manusia.",
+      "front_man": "warung_front_agent",
+      "hocon": "./warung_agent.network.json",
+      "name": "warung_agent",
+      "sample_queries": [
+        "Menu apa saja yang tersedia, mana yang habis, dan berapa harga es teh?",
+        "Saya mau 2 nasi ayam geprek dan 2 es teh, diambil jam 12.30, nama saya Budi. Tolong rapikan dan hitung totalnya.",
+        "Pesan tiga rendang, satu mie goreng tanpa sambal, diantar ya, nama Sari. Buat drafnya, lalu terapkan ke keranjang draf.",
+        "Tolong kirim pesanan ini ke WhatsApp warung dan bayar pakai QRIS."
+      ],
+      "tags": [
+        "agentified-website",
+        "umkm",
+        "food-ordering",
+        "indonesia"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "WarungAgent calls no partner sites. Other agent sites may run this network and use only the public read actions shared through the bridge."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  }
+}
