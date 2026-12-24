@@ -157,3 +157,48 @@ until hosted HTTPS rerun completes page check (`page.runs`,
 `page.grounded`, `page.partner`, model request skip/pass) in a Chrome whose
 sandbox starts. Real-model BYOK behavior also remains untested without
 Ahmad's own low-limit key.
+
+
+## Design modernization — 24 Dec 2026 night
+
+Evaluation of the previous page: warm and honest, but every card had similar
+weight, the BYOK assistant appeared before the judge could try the core demo,
+the cart was buried inside the catalog card, menu rows were plain, quantity
+targets were small, and the English summary was long. Inline page CSS also
+made the visual system hard to maintain.
+
+Changes: new `warung.css` visual system (warm ivory/terracotta/deep green,
+system typography, inline SVG only); sticky header with explicit mock-demo
+status; hero showing chat → checked draft cart → human gate; four-step flow;
+no-key deterministic workspace first with four clickable Indonesian order
+examples; modern catalog cards with tag/price/stock/selected state and 42–46px
+quantity controls; sticky desktop cart + WhatsApp draft panel; numbered audit
+trace; clearer BYOK privacy card; compact trust-boundary and English judge
+sections; responsive stacking, visible focus, contrast, and reduced-motion
+support. `index.html` was restructured and `app.js` render markup enriched.
+All existing IDs, `data-preset` hooks, four `data-ns-slot` runtime mounts,
+site actions, grounded totals, and human confirmation were preserved.
+`runtime/`, manifest, network, bridge, and `.well-known/` were not changed.
+No external font/image/CDN/package or API key was added.
+
+Verification after the redesign:
+
+```bash
+node tests/core.test.js       # 11 passed
+node tests/actions.test.mjs   # 6 passed
+node --check app.js app-core.js site.js site-actions.js warung-page.js \
+  tests/core.test.js tests/actions.test.mjs
+python3 -m http.server 18081 --bind 127.0.0.1
+```
+
+Syntax OK; JSON parse OK for manifest, network, links, agent-mcp, bridge
+manifest, and both discovery files; required page IDs present; four runtime
+slots and four presets present. Loopback HTTP 200 for `/`, `/index.html`,
+`/warung.css`, `/assistant.css`, `/app.js`, `/site.js`,
+`/agent-manifest.json`, and `/warung_agent.network.json`.
+
+Not claimed: no real browser screenshot/render check was available in this
+subagent run, and the official conformance checker was not rerun for this
+visual-only change. Hosted HTTPS page check remains required. Because the
+assistant section now sits below the no-key demo, the hosted checker should
+specifically confirm it still finds and drives the BYOK chat/settings mount.

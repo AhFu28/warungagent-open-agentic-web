@@ -81,6 +81,22 @@ settings and close the tab. On localhost/127.0.0.1 the reference runtime may
 also copy saved setups, key included, into a local cookie so settings follow
 across local ports; use a low-spending-limit key for local tests.
 
+## Design notes
+
+The page is ordered for a five-second read: sticky brand/demo status, a hero
+showing a WhatsApp-style chat becoming a checked draft cart, a four-step flow,
+then the no-key deterministic workspace before the BYOK assistant. Clickable
+Indonesian order examples sit above the editable textarea; catalog cards expose
+tag, price, stock, selected state, and large quantity controls; the draft cart
+and WhatsApp summary stay in a sticky side panel on desktop and stack on
+mobile. Warm ivory, terracotta, and deep green keep the UMKM character without
+stock imagery or a generic dashboard look. Typography and icons are system
+fonts and inline SVG only—no external font, image, CDN, or package. Focus
+rings, contrast, large touch targets, and `prefers-reduced-motion` are handled
+in `warung.css`. The English judge summary is intentionally compact and below
+the working demo. All runtime mount slots, page IDs, grounded actions, and
+human-confirmation boundaries are preserved.
+
 ## Architecture and publish file list
 
 Static files only; no backend and no build step at serve time. Publish the
@@ -88,7 +104,7 @@ whole folder except local-only notes if desired. Required site files:
 
 | File | Role |
 |---|---|
-| `index.html`, `assistant.css` | Indonesian UI, English judge summary, BYOK assistant mount, deterministic no-key panel |
+| `index.html`, `warung.css`, `assistant.css` | Indonesian UI, English judge summary, BYOK assistant mount, deterministic no-key panel; `warung.css` is the local visual system, `assistant.css` keeps the reference-runtime variables and layout fixes |
 | `app.js`, `app-core.js`, `warung-page.js` | Manual UI, deterministic catalog/parser/quote core, shared page state and operations |
 | `site.js` | Boots the reference runtime; greeting and human confirmation dialog/review details |
 | `site-actions.js` | Four grounded action definitions; cart write is confirmation-gated |
