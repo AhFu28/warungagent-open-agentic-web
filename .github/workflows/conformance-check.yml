@@ -1,0 +1,48 @@
+name: Open Agentic Web conformance check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/conformance-check.yml
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout official checker (pinned audited commit)
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 287d599e180256b79786e30e5a435ef6de88050e
+          path: official
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Chrome version on runner
+        run: google-chrome --version || chromium-browser --version || chromium --version || true
+      - name: Run conformance checker against live site (no API key)
+        id: checker
+        env:
+          OPENAI_API_KEY: ''
+          ANTHROPIC_API_KEY: ''
+        run: |
+          set +e
+          node official/conformance/check_site.mjs https://ahfu28.github.io/warungagent-open-agentic-web/ 2>&1 | tee conformance-report.txt
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo '## Conformance checker result'
+            echo "Exit code: $code (0 PASS / 1 FAIL / 2 error-unfinished)"
+            echo '```'
+            tail -n 60 conformance-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - name: Upload conformance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: conformance-report.txt
